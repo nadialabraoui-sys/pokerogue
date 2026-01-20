@@ -1,0 +1,1 @@
+export const URI = "https://pokeapi.co/api/v2/";
