@@ -34,8 +34,10 @@ export class Pokefacade{
         const captureButton = document.getElementsByClassName("battleButton")[2];
         const message = document.getElementById('message');
 
-        escapeButton.addEventListener("click", () => {
+        escapeButton.addEventListener("click", () => {ç
+            localStorage.removeItem("currentPokemon");
             window.location.reload();
+
         });
 
 
@@ -54,11 +56,13 @@ export class Pokefacade{
                                 if(trainerHPAfterAttack <= 0) {
                                     message.textContent = "Has perdido😿"
                                     getTrainerHP.textContent = "0";
+                                    localStorage.setItem("combates", JSON.stringify());
                                 }else{
                                     getTrainerHP.textContent = trainerHPAfterAttack.toString();
                                 }
                     }else{
                         getPokeHp.textContent = "HP: 0";
+                        localStorage.removeItem("currentPokemon");
                         message.textContent = "Has ganado!!😼"
                     }
         });
@@ -66,6 +70,7 @@ export class Pokefacade{
         captureButton.addEventListener("click", () => {
             const chances = 100 - (parseInt(document.getElementById("idHp").textContent) / pokemon.hp * 100);
             const gambling = Math.floor(Math.random() * 100);
+
             if(gambling <= chances) {
                 //capturar pokemon
             }
