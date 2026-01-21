@@ -1,12 +1,36 @@
 body {
   padding: 50px;
   font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+  background-color: pink;
 }
-
-a {
-  color: #00B7FF;
-}
-
 .active{
   font-weight: bold;
+}
+header{
+  text-align: center;
+  margin: 20px;
+}
+nav{
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+nav a{
+  color: black;
+  text-decoration: none;
+  border: 1px solid #627585;
+  padding: 10px;
+  background-color: #c4c6d8;
+}
+#idPokemonDisplay{
+  display: flex;
+  justify-content: center;
+}
+
+#idAttack {
+  color: red;
+  font-weight: bold;
+}
+
+#idSection{
+  text-align: center;
 }
