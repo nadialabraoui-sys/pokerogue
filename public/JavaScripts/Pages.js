@@ -1,4 +1,4 @@
-export class Pokefacade{
+export class Pages {
 
     static cleanAllActive() {
         const menuTags = document.getElementsByTagName("a");
@@ -34,12 +34,10 @@ export class Pokefacade{
         const captureButton = document.getElementsByClassName("battleButton")[2];
         const message = document.getElementById('message');
 
-        escapeButton.addEventListener("click", () => {ç
+        escapeButton.addEventListener("click", () => {
             localStorage.removeItem("currentPokemon");
             window.location.reload();
-
         });
-
 
         attackButton.addEventListener("click", () => {
             const pokeAttack = document.getElementById("idAttack").textContent;

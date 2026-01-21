@@ -26,10 +26,24 @@ nav a{
   display: flex;
   justify-content: center;
 }
-
+#idSprite img{
+  height: 200px;
+}
 #idAttack {
   color: red;
   font-weight: bold;
+}
+#idBattleButtons {
+  display:flex;
+  justify-content: center;
+  gap: 30px;
+
+}
+#idBattleButtons :nth-child(2){
+background-color: red;
+  height: 50px;
+  width: 100px;
+  color: white;
 }
 
 #idSection{

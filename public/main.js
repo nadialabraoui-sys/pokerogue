@@ -1,7 +1,7 @@
 const URI = "https://pokeapi.co/api/v2/";
 
 import {Pokemon} from "../models/Pokemon.js";
-import {Pokefacade} from "./JavaScripts/Pokefacade.js";
+import {Pages} from "./JavaScripts/Pages.js";
 
 function randomPokemon(max) {
     return Math.floor(Math.random() * max);
@@ -28,11 +28,11 @@ document.addEventListener("DOMContentLoaded", () =>{
     if(currentPokemon === null) {
         const randomId = randomPokemon(100);
         getPokemonData(randomId).then((pokemonData) => {
-            Pokefacade.generateBattleScreen(container, pokemonData);
+            Pages.generateBattleScreen(container, pokemonData);
         })
     }else{
         getPokemonData(currentPokemon.id).then((pokemonData) => {
-            Pokefacade.generateBattleScreen(container, pokemonData);
+            Pages.generateBattleScreen(container, pokemonData);
         })
     }
 });
@@ -41,7 +41,7 @@ const menuBattle = document.getElementsByTagName("a")[0];
 menuBattle.addEventListener("click", () =>{
     const randomId = randomPokemon(100);
     getPokemonData(randomId).then((pokemonData) => {
-        Pokefacade.generateBattleScreen(container, pokemonData);
+        Pages.generateBattleScreen(container, pokemonData);
     })
 
 });
@@ -49,6 +49,6 @@ menuBattle.addEventListener("click", () =>{
 const menuTeam = document.getElementsByTagName("a")[1];
 
 menuTeam.addEventListener("click", () => {
-    Pokefacade.generateTeamScreen(container);
+    Pages.generateTeamScreen(container);
     }
 );
